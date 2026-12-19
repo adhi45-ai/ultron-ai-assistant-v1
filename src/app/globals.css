@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-orbitron: "Orbitron", "Segoe UI", system-ui, sans-serif;
+  --font-space-grotesk: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: #030305;
+  color: #f4f4f6;
+  overflow-x: hidden;
+}
+
+/* Subtle futuristic HUD grid backdrop */
+.ultron-grid-bg {
+  background-color: #030305;
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(255, 31, 56, 0.14), transparent 42%),
+    radial-gradient(circle at 82% 82%, rgba(168, 20, 39, 0.08), transparent 38%),
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Glassmorphic obsidian panel */
+.ultron-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 25, 0.86) 0%,
+    rgba(9, 9, 14, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(18px);
+}
+
+.ultron-panel-crimson {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 8, 12, 0.88) 0%,
+    rgba(10, 7, 10, 0.94) 100%
+  );
+  border: 1px solid rgba(255, 31, 56, 0.28);
+  box-shadow:
+    0 0 28px rgba(255, 31, 56, 0.12),
+    inset 0 1px 0 rgba(255, 77, 97, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+/* Precision corner brackets for HUD panels */
+.hud-corners {
+  position: relative;
+}
+
+.hud-corners::before,
+.hud-corners::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(255, 31, 56, 0.55);
+}
+
+.hud-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid rgba(255, 31, 56, 0.65);
+  border-left: 2px solid rgba(255, 31, 56, 0.65);
+  border-top-left-radius: 12px;
+}
+
+.hud-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid rgba(255, 31, 56, 0.65);
+  border-right: 2px solid rgba(255, 31, 56, 0.65);
+  border-bottom-right-radius: 12px;
+}
+
+/* Fine dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 31, 56, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 31, 56, 0.55);
+}
+
+/* Animated ripple ring for listening / speaking orb */
+@keyframes orb-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-orb-ripple {
+  animation: orb-ripple 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-orb-ripple-delayed {
+  animation: orb-ripple 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s infinite;
+}
+
+/* Dramatic wake-word activation shockwave when "Hey Ultron" is detected */
+@keyframes wake-shockwave {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.95;
+  }
+  65% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+}
+
+.animate-wake-shockwave {
+  animation: wake-shockwave 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-wake-shockwave-delayed {
+  animation: wake-shockwave 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+}
+
+@keyframes wake-flash {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+.animate-wake-flash {
+  animation: wake-flash 1.65s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-spin-fast,
+  .animate-spin-reverse-fast,
+  .animate-pulse-core,
+  .animate-pulse-fast,
+  .animate-orb-ripple,
+  .animate-orb-ripple-delayed,
+  .animate-wake-shockwave,
+  .animate-wake-shockwave-delayed,
+  .animate-wake-flash,
+  .animate-scan-line {
+    animation: none !important;
+  }
+}
